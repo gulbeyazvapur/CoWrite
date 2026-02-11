@@ -1,0 +1,38 @@
+﻿@model CoWrite.Models.Author
+
+<div class="mainbar">
+    <div class="article">
+        <h2><span>Yeni Yazar Ekle</span></h2>
+        <div class="clr"></div>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <!-- Genel hata mesajları -->
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label>Ad Soyad</label>
+                <input asp-for="Name" class="form-control" placeholder="Yazar adı soyadı" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Biyografi</label>
+                <textarea asp-for="Bio" class="form-control" rows="4"
+                          placeholder="Yazar hakkında kısa bilgi"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Fotoğraf URL</label>
+                <input asp-for="ImageUrl" class="form-control"
+                       placeholder="https://..." />
+            </div>
+
+            <button type="submit" class="btn btn-success mt-3">Kaydet</button>
+            <a href="/Author/Index" class="btn btn-secondary mt-3" style="margin-left:5px;">
+                Geri
+            </a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+          "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>CoWrite</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <link href="/css/style.css" rel="stylesheet" type="text/css" />
+
+    <script type="text/javascript" src="/js/cufon-yui.js"></script>
+    <script type="text/javascript" src="/js/arial.js"></script>
+    <script type="text/javascript" src="/js/cuf_run.js"></script>
+    <script type="text/javascript" src="/js/jquery-1.3.2.min.js"></script>
+    <script type="text/javascript" src="/js/radius.js"></script>
+</head>
+
+<body>
+    <div class="main">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header_resize">
+
+                <!-- MENU -->
+                <div class="menu_nav">
+                    <ul>
+                        <li class="active"><a href="/blogs/index">AnaSayfa</a></li>
+                        <li><a href="/blogs/support">Destek</a></li>
+                        <li><a href="/blogs/about">Hakkımızda</a></li>
+                        <li><a href="/blogs/contact">İletişim</a></li>
+                        <li><a href="/blogs/contactlist">İletişim Mesajları</a></li>
+                    </ul>
+                </div>
+
+                <!-- LOGO -->
+                <div class="logo">
+                    <h1>
+                        <a href="/blogs/index">Co<span>Write</span></a>
+                        <small>Kod • Teknoloji • Öğrenme Notları</small>
+                    </h1>
+                </div>
+
+                <div class="clr"></div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <div class="content_resize">
+
+                <!-- SAYFA İÇERİĞİ -->
+                @RenderBody()
+
+                <!-- SIDEBAR -->
+                <div class="sidebar">
+
+                    <!-- SEARCH -->
+                    <div class="searchform">
+                        <form method="post" action="#">
+                            <span>
+                                <input class="editbox_search"
+                                       placeholder="Blog Ara"
+                                       type="text" />
+                            </span>
+                            <input src="/images/search_btn.gif"
+                                   class="button_search"
+                                   type="image" />
+                        </form>
+                    </div>
+
+                    <!-- MENU -->
+                    <div class="gadget">
+                        <h2 class="star"><span></span> Menü</h2>
+                        <div class="clr"></div>
+                        <ul class="sb_menu">
+                            <li><a href="/blogs/index">AnaSayfa</a></li>
+                            <li><a href="/blogs/support">Destek</a></li>
+                            <li><a href="/blogs/about">Hakkımda</a></li>
+                            <li><a href="/blogs/contact">İletişim</a></li>
+                            <li><a href="/blogs/contactlist">İletişim Mesajları</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- TAGS -->
+                    <div class="gadget">
+                        <h2 class="star"><span>Etiketler</span></h2>
+                        <div class="clr"></div>
+                        <ul class="ex_menu">
+                            <li><a href="#">csharp</a></li>
+                            <li><a href="#">aspnet</a></li>
+                            <li><a href="#">sql</a></li>
+                            <li><a href="#">web</a></li>
+                            <li><a href="#">bulut</a></li>
+                            <li><a href="#">teknoloji</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="clr"></div>
+            </div>
+        </div>
+
+        <!-- FOOTER TOP -->
+        <div class="fbg">
+            <div class="fbg_resize">
+
+                <!-- GALERİ -->
+                <div class="col c1">
+                    <h2><span>Galeri</span></h2>
+                    <img src="/images/pix1.jpg" width="58" height="58" />
+                    <img src="/images/pix2.jpg" width="58" height="58" />
+                    <img src="/images/pix3.jpg" width="58" height="58" />
+                    <img src="/images/pix4.jpg" width="58" height="58" />
+                    <img src="/images/pix5.jpg" width="58" height="58" />
+                    <img src="/images/pix6.jpg" width="58" height="58" />
+                </div>
+
+                <!-- ABOUT -->
+                <div class="col c2">
+                    <h2><span>Biz Kimiz?</span></h2>
+                    <p>
+                        Merhaba! Biz <b>Gülbeyaz ve Melike</b>. Bilgisayar Mühendisliği öğrencisiyiz.
+                        Bu blogda yazılım, web geliştirme ve teknoloji alanında
+                        öğrendiklerimizi sade ve anlaşılır şekilde paylaşıyoruz.
+                    </p>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="col c3">
+                    <h2><span>İletişim</span></h2>
+                    <p>
+                        <a href="cowrite@gmail.com">cowrite@gmail.com</a><br />
+                        LinkedIn: www.linkedin.com/in/gulbeyazvapur
+                        <br />
+                        LinkedIn:https://www.linkedin.com/in/melike-eker-33057316b/
+                    </p>
+                </div>
+
+                <div class="clr"></div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer_resize">
+                <p class="lf">
+                    © 2026 <a href="/blogs/index">CoWrite</a> – Tüm Hakları Saklıdır
+                </p>
+                <p class="rf">
+                    Geliştiren: Gülbeyaz ve Melike
+                </p>
+                <div class="clr"></div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

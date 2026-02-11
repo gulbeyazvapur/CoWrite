@@ -1,0 +1,61 @@
+﻿@model List<CoWrite.Models.Author>
+
+<div class="mainbar">
+    <div class="article">
+        <h2><span>Yazarlar</span></h2>
+        <div class="clr"></div>
+
+        <div style="margin: 10px 0 15px 0;">
+            <a href="/Author/Create" class="btn btn-primary">Yeni Yazar Ekle</a>
+        </div>
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <p>Henüz yazar eklenmemiş.</p>
+        }
+        else
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ad Soyad</th>
+                        <th>Durum</th>
+                        <th style="width:220px;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int i = 1;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.Name</td>
+                            <td>
+                                @if (item.Status == 1)
+                                {
+                                    <span class="badge bg-success">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Pasif</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="/Author/Details/@item.Id">Detay</a> |
+                                <a href="/Author/Edit/@item.Id">Düzenle</a> |
+                                <a href="/Author/Delete/@item.Id"
+                                   onclick="return confirm('Silmek istediğinize emin misiniz?')">
+                                    Sil
+                                </a>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

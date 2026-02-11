@@ -1,0 +1,24 @@
+﻿@model CoWrite.Models.Contact
+
+<div class="mainbar">
+    <div class="article">
+        <h2><span>İletişim Mesajı Sil</span></h2>
+        <div class="clr"></div>
+
+        <div class="alert alert-danger">
+            Bu mesajı silmek istediğinize emin misiniz?
+        </div>
+
+        <p><b>Ad:</b> @Model.Name</p>
+        <p><b>Email:</b> @Model.Email</p>
+        <p><b>Mesaj:</b> @Model.Message</p>
+
+        <form asp-action="DeleteContactConfirmed" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <button type="submit" class="btn btn-danger">Sil</button>
+            <a href="/Blogs/ContactList" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@* Views/Blogs/Contact.cshtml *@
+
+<div class="mainbar">
+    <!-- İLETİŞİM BİLGİSİ -->
+    <div class="article">
+        <h2><span>İletişim</span></h2>
+        <div class="clr"></div>
+        <p>
+            CoWrite; yazılım, teknoloji ve yapay zeka alanlarında öğrendiklerimizi
+            paylaşmak, birlikte üretmek ve gelişmek amacıyla oluşturulmuş bir
+            teknoloji blogudur. Görüş, öneri veya iş birliği talepleriniz için
+            bizimle iletişime geçebilirsiniz.
+        </p>
+    </div>
+
+    <!-- MAİL FORMU -->
+    <div class="article">
+        <h2><span>Bize</span> Ulaşın</h2>
+        <div class="clr"></div>
+
+        <form action="/Blogs/CreateContact" method="post" id="contactform">
+            @Html.AntiForgeryToken()
+
+            <ol>
+                <li>
+                    <label for="name">Ad Soyad <span style="color:red;">*</span></label>
+                    <input id="name" name="Name" class="text" placeholder="Adınızı giriniz" required />
+                </li>
+
+                <li>
+                    <label for="email">E-posta Adresi <span style="color:red;">*</span></label>
+                    <input id="email" name="Email" type="email" class="text" placeholder="ornek@mail.com" required />
+                </li>
+
+                <li>
+                    <label for="message">Mesajınız</label>
+                    <textarea id="message" name="Message" rows="8" cols="50"
+                              placeholder="Mesajınızı buraya yazabilirsiniz..."></textarea>
+                </li>
+
+                <li>
+                    <input type="image" src="/images/submit.gif" class="send" alt="Gönder" />
+                    <div class="clr"></div>
+                </li>
+            </ol>
+        </form>
+    </div>
+</div>

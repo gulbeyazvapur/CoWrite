@@ -1,0 +1,57 @@
+﻿@model List<CoWrite.Models.Blog>
+
+@{
+    ViewData["Title"] = "Yazar Yazıları";
+}
+
+<div class="mainbar">
+
+    <h2 style="margin-bottom:20px;">
+        @ViewBag.AuthorName adlı yazarın yazıları
+    </h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            Üzgünüz, bu yazara ait içerik henüz yok.
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="article">
+                <h2>
+                    <span>@item.Name</span>
+                </h2>
+
+                <div class="clr"></div>
+
+                <p>
+                    <span class="date">
+                        @item.PublishDate.ToString("dd MMMM yyyy")
+                    </span>
+                    | Yazar: @item.Author.Name
+                </p>
+
+                <img src="@item.ImageUrl" width="625" height="205" alt="" />
+
+                @{
+                    string desc = item.Description;
+                    string shortDesc = desc.Length > 200
+                    ? desc.Substring(0, 200) + "..."
+                    : desc;
+                }
+
+                <p>@shortDesc</p>
+
+                <p class="spec">
+                    <a href="/Blogs/Details?id=@item.Id" class="rm">
+                        Devamını Oku »
+                    </a>
+                </p>
+            </div>
+        }
+    }
+
+</div>

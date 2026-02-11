@@ -1,0 +1,33 @@
+﻿@model CoWrite.Models.Contact
+
+<div class="mainbar">
+    <div class="article">
+        <h2><span>İletişim Mesajı Düzenle</span></h2>
+        <div class="clr"></div>
+
+        <form asp-action="EditContact" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <p>
+                <label>Ad</label><br />
+                <input asp-for="Name" class="form-control" />
+            </p>
+
+            <p>
+                <label>Email</label><br />
+                <input asp-for="Email" class="form-control" />
+            </p>
+
+            <p>
+                <label>Mesaj</label><br />
+                <textarea asp-for="Message" rows="5" class="form-control"></textarea>
+            </p>
+
+            <p>
+                <button type="submit" class="btn btn-primary">Güncelle</button>
+                <a href="/Blogs/ContactList" class="btn btn-secondary">Vazgeç</a>
+            </p>
+        </form>
+    </div>
+</div>

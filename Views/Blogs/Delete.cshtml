@@ -1,0 +1,30 @@
+﻿@model CoWrite.Models.Blog
+
+<h2>Blog Sil</h2>
+
+<div class="alert alert-danger">
+    <strong>@Model.Name</strong> başlıklı blogu silmek istediğinize emin misiniz?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Başlık</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Yazar</th>
+        <td>@Model.Author?.Name</td>
+    </tr>
+    <tr>
+        <th>Yayın Tarihi</th>
+        <td>@Model.PublishDate.ToString("dd MMMM yyyy")</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

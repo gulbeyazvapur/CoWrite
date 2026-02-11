@@ -1,0 +1,36 @@
+﻿@model CoWrite.Models.Comment
+
+@{
+    ViewData["Title"] = "Yorum Düzenle";
+}
+
+<h2>Yorum Düzenle</h2>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="BlogId" />
+
+    <div class="form-group">
+        <label>Ad Soyad</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>E-posta</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Yorum</label>
+        <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+    <a href="/Blogs/Details?id=@Model.BlogId" class="btn btn-secondary">
+        Vazgeç
+    </a>
+</form>

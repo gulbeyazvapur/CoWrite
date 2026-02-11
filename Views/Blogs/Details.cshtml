@@ -1,0 +1,116 @@
+@using CoWrite.Models
+@using CoWrite.ViewModels
+@model BlogDetailsViewModel
+
+<div class="mainbar">
+
+    <!-- BLOG DETAY -->
+    <div class="article">
+        <h2><span>@Model.Blog.Name</span></h2>
+        <div class="clr"></div>
+
+        <!-- META -->
+        <p>
+            @Model.Blog.PublishDate.ToString("dd MMMM yyyy")
+            <span>&nbsp;|&nbsp;</span>
+            Yazar:
+            <strong>@Model.Blog.Author?.Name</strong>
+            <span>&nbsp;|&nbsp;</span>
+            Etiketler:
+            <a href="#">@Model.Blog.Tags</a>
+        </p>
+
+        <!-- BLOG RESMİ -->
+        @if (!string.IsNullOrEmpty(Model.Blog.ImageUrl))
+        {
+            <img src="@Model.Blog.ImageUrl"
+                 width="625"
+                 height="205"
+                 style="margin-bottom:15px;"
+                 alt="Blog Görseli" />
+        }
+
+        <!-- TAM AÇIKLAMA -->
+        <p>@Model.Blog.Description</p>
+    </div>
+
+    <!-- YORUMLAR -->
+    <div class="article" id="comments">
+        <h2>
+            <span>Yorumlar (@Model.CommentCount)</span>
+        </h2>
+        <div class="clr"></div>
+
+        @if (Model.Comments != null && Model.Comments.Count > 0)
+        {
+            foreach (var item in Model.Comments)
+            {
+                <div class="comment">
+                    <img src="/images/userpic.gif"
+                         width="40"
+                         height="40"
+                         class="userpic" />
+
+                    <p>
+                        <strong>@item.Name</strong><br />
+                        <small>@item.PublishDate.ToString("dd MMMM yyyy HH:mm")</small>
+                    </p>
+
+                    <p>@item.Message</p>
+
+                    <!-- 🔧 YORUM DÜZENLE / SİL -->
+                    <div style="margin-top:6px;">
+                        <a href="/Comments/Edit?id=@item.Id"
+                           style="padding:4px 8px; background:#0d6efd; color:white; border-radius:4px; text-decoration:none; font-size:12px;">
+                            Düzenle
+                        </a>
+
+                        <a href="/Comments/Delete?id=@item.Id"
+                           style="padding:4px 8px; background:#dc3545; color:white; border-radius:4px; text-decoration:none; font-size:12px; margin-left:6px;">
+                            Sil
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p><i>Henüz yorum yapılmamış.</i></p>
+        }
+    </div>
+
+    <!-- YORUM EKLE -->
+    <div class="article">
+        <h2><span>Yorum</span> Yap</h2>
+        <div class="clr"></div>
+
+        <form asp-controller="Blogs"
+              asp-action="CreateComment"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="BlogId" value="@Model.Blog.Id" />
+
+            <p>
+                <label>İsim</label><br />
+                <input type="text" name="Name" required />
+            </p>
+
+            <p>
+                <label>Email</label><br />
+                <input type="email" name="Email" required />
+            </p>
+
+            <p>
+                <label>Mesaj</label><br />
+                <textarea name="Message" rows="5" required></textarea>
+            </p>
+
+            <p>
+                <button type="submit">Gönder</button>
+            </p>
+        </form>
+    </div>
+
+</div>

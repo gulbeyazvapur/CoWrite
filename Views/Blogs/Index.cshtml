@@ -1,0 +1,76 @@
+﻿@using CoWrite.Models
+@model List<Blog>
+
+<div class="mainbar">
+
+    <!--  YENİ BLOG EKLE BUTONU -->
+    <a href="/Blogs/Create"
+       class="btn btn-primary"
+       style="margin-bottom:20px; display:inline-block;">
+        + Yeni Blog
+    </a>
+
+    @foreach (var item in Model)
+    {
+        <div class="article">
+            <h2><span>@item.Name</span></h2>
+            <div class="clr"></div>
+
+            <p>
+                <span class="date">
+                    @item.PublishDate.ToString("MMMM d\\t\\h, yyyy 'at' h:mm tt")
+                </span>
+                |&nbsp; Yazar:
+                <a href="/Blogs/ByAuthor?authorId=@item.AuthorId">
+                    @item.Author?.Name
+                </a>
+                |&nbsp; Etiketler <a href="#">@item.Tags</a>
+            </p>
+
+            <img src="@item.ImageUrl" width="625" height="205" alt="" />
+
+            @{
+                string description = item.Description ?? "";
+                int maxLen = 250;
+
+                string newdescription = description.Length > maxLen
+                ? description.Substring(0, maxLen) + " ..."
+                : description;
+            }
+
+            <p>@newdescription</p>
+
+            <p class="spec">
+
+                <!--  DEVAMI: detay sayfasına gider -->
+                <a href="/Blogs/Details?id=@item.Id" class="rm">
+                    Devamı &raquo;
+                </a>
+
+                <!--  YORUM: detay sayfasında yorumlara götürür -->
+                <a href="/Blogs/Details?id=@item.Id#comments" class="com" style="margin-left:5px;">
+                    <span>@item.CommentCount</span> Yorum
+                </a>
+
+                <!--  GÖRÜNTÜLENME: detay sayfasına gider -->
+                <a href="/Blogs/Details?id=@item.Id" class="com" style="margin-left:5px;">
+                    <span>@item.ViewCount</span> Görüntülenme
+                </a>
+
+                <!-- DÜZENLE -->
+                <a href="/Blogs/Edit?id=@item.Id"
+                   class="action-link edit-link"
+                   style="margin-left:15px;">
+                    Düzenle
+                </a>
+
+                <!--  SİL (onay sayfasına gider) -->
+                <a href="/Blogs/Delete?id=@item.Id"
+                   class="action-link delete-link"
+                   style="margin-left:10px;">
+                    Sil
+                </a>
+            </p>
+        </div>
+    }
+</div> 

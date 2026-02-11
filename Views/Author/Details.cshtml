@@ -1,0 +1,43 @@
+﻿@model CoWrite.Models.Author
+
+<div class="mainbar">
+    <div class="article">
+        <h2><span>@Model.Name</span></h2>
+        <div class="clr"></div>
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Name"
+                 style="max-width:200px; margin-bottom:15px;" />
+        }
+
+        <p>@Model.Bio</p>
+
+        <hr />
+
+        <h3>Yazarın Blogları</h3>
+
+        @if (Model.Blogs == null || Model.Blogs.Count == 0)
+        {
+            <p>Bu yazara ait henüz blog bulunmamaktadır.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var blog in Model.Blogs)
+                {
+                    <li>
+                        <a href="/Blogs/Details?id=@blog.Id">
+                            @blog.Name
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+
+        <br />
+
+        <a href="/Author/Index" class="btn btn-secondary">Geri Dön</a>
+    </div>
+</div>

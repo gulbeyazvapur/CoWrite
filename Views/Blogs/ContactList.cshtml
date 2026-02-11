@@ -1,0 +1,93 @@
+﻿@model List<CoWrite.Models.Contact>
+
+<style>
+    /*  Tema bozulmasın diye sadece bu sayfaya özel */
+    .table-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 15px;
+        border-radius: 6px;
+        overflow-x: auto; /* taşarsa kaydır */
+        margin-top: 10px;
+    }
+
+    .contact-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+        .contact-table th, .contact-table td {
+            border: 1px solid #e6e6e6;
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        .contact-table th {
+            background: #f6f6f6;
+            font-weight: bold;
+        }
+
+        .contact-table tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+    .action-links a {
+        text-decoration: none;
+        margin-right: 8px;
+        font-weight: 600;
+    }
+
+        .action-links a.edit {
+            color: #0d6efd;
+        }
+
+        .action-links a.delete {
+            color: #dc3545;
+        }
+</style>
+
+<div class="mainbar">
+    <div class="article">
+        <h2><span>İletişim Mesajları</span></h2>
+        <div class="clr"></div>
+
+        <div class="table-box">
+            <table class="contact-table">
+                <thead>
+                    <tr>
+                        <th style="width:140px;">Ad</th>
+                        <th style="width:220px;">Email</th>
+                        <th>Mesaj</th>
+                        <th style="width:160px;">Tarih</th>
+                        <th style="width:130px;">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td>@item.Email</td>
+                                <td>@item.Message</td>
+                                <td>@item.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td class="action-links">
+                                    <a class="edit" href="/Blogs/EditContact?id=@item.Id">Düzenle</a>
+                                    <a class="delete" href="/Blogs/DeleteContact?id=@item.Id">Sil</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5"><i>Henüz mesaj yok.</i></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
